@@ -1,0 +1,220 @@
+:root {
+  --bg-dark-1: #0a0a1a;
+  --bg-dark-2: #1a0a2e;
+  --color-cyan: #00f5ff;
+  --color-pink: #ff0080;
+  --color-violet: #8b00ff;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3cc;
+  
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark-1), var(--bg-dark-2));
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  background: linear-gradient(to right, var(--color-cyan), var(--color-violet), var(--color-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 15px rgba(255, 0, 128, 0.3);
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Navbar specific */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  margin-bottom: 2rem;
+  background: rgba(10, 10, 26, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-violet);
+  box-shadow: 0 4px 20px rgba(139, 0, 255, 0.4);
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 0, 128, 0.3);
+}
+
+/* Inputs */
+.input-field {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  color: var(--text-primary);
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-field:focus {
+  border-color: var(--color-cyan);
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.4);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(45deg, var(--color-cyan), var(--color-violet), var(--color-pink));
+  background-size: 200% 200%;
+  color: #fff;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.4s ease;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(139, 0, 255, 0.4);
+}
+
+.btn-primary:hover {
+  background-position: 100% 0;
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 0, 128, 0.6);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-cyan);
+  border: 2px solid var(--color-cyan);
+  padding: 0.75rem 1.8rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+}
+
+.btn-outline:hover {
+  background: var(--color-cyan);
+  color: #000;
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.6);
+}
+
+.page-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 70vh;
+}
+
+/* Subtle Animated Stars */
+.stars-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow: 10vw 20vh #fff, 20vw 80vh #fff, 30vw 40vh #fff, 40vw 10vh #fff, 50vw 50vh #fff, 60vw 90vh #fff, 70vw 30vh #fff, 80vw 70vh #fff, 90vw 20vh #fff;
+  animation: twinkle 4s infinite linear;
+}
+
+.star:nth-child(2) {
+  width: 3px; height: 3px;
+  box-shadow: 15vw 15vh #00f5ff, 25vw 85vh #00f5ff, 45vw 45vh #00f5ff, 65vw 65vh #00f5ff, 85vw 35vh #00f5ff;
+  animation: moveUp 20s infinite linear;
+}
+
+.star:nth-child(3) {
+  width: 4px; height: 4px;
+  box-shadow: 5vw 5vh #ff0080, 35vw 75vh #ff0080, 55vw 25vh #ff0080, 75vw 55vh #ff0080, 95vw 95vh #ff0080;
+  animation: moveUp 30s infinite linear;
+}
+
+@keyframes moveUp {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-100vh); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 0.2; }
+}
+
+/* Media Queries for Mobile Responsiveness */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .main-content {
+    padding: 1rem;
+  }
+  
+  h1 { font-size: 2.5rem !important; }
+  h2 { font-size: 1.8rem; }
+  
+  .btn-primary, .btn-outline {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
